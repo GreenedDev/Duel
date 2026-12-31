@@ -54,7 +54,7 @@ public class Arena {
     }
 
     public void setSenderUUID(UUID uuid) {
-        this.target = uuid;
+        this.sender = uuid;
         MemoryStorage.Arenas.put(getID(), this);
     }
 

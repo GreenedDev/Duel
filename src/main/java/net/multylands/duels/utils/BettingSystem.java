@@ -3,6 +3,7 @@ package net.multylands.duels.utils;
 import net.milkbowl.vault.economy.Economy;
 import net.multylands.duels.Duels;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 
 import java.util.logging.Level;
@@ -36,6 +37,15 @@ public class BettingSystem {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command
                     .replace("%amount%", String.valueOf(amount))
                     .replace("%player%", playerName));
+        }
+    }
+
+    public static void giveMoneyBackToPlayers(double bet, Duels plugin, Player sender, Player target) {
+        if (bet != 0) {
+            BettingSystem.execGiveMoneyCommands(plugin, bet, sender.getName());
+            BettingSystem.execGiveMoneyCommands(plugin, bet, target.getName());
+            Chat.sendMessage(sender, plugin.languageConfig.getString("duel.betting.bet-added-back"));
+            Chat.sendMessage(target, plugin.languageConfig.getString("duel.betting.bet-added-back"));
         }
     }
 }

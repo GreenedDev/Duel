@@ -19,11 +19,11 @@ import java.util.UUID;
 import java.util.logging.Level;
 
 public class Game {
-    UUID senderUUID;
-    UUID targetUUID;
+    private final UUID senderUUID;
+    private final UUID targetUUID;
 
-    UUID winnerUUID;
-    UUID loserUUID;
+    private UUID winnerUUID;
+    private UUID loserUUID;
     DuelRestrictions restrictions;
     boolean isInGame;
     boolean isAboutToBeTeleportedToSpawn = false;
@@ -33,7 +33,6 @@ public class Game {
     List<UUID> spectators = new ArrayList<>();
     boolean isStartingIn5Seconds;
     Arena arena;
-    int taskId = 0;
     Instant runOutOfTime;
 
     public Game(UUID sender, UUID target, DuelRequest request, DuelRestrictions duelRestrictions, boolean isInGame, boolean isStartingIn5Seconds, double bet, Duels plugin) {
@@ -152,12 +151,7 @@ public class Game {
         request.removeStoreRequest(true);
         GameUtils.reverseInventorySavingIfEnabled(restrictions, sender);
         GameUtils.reverseInventorySavingIfEnabled(restrictions, target);
-        if (bet != 0) {
-            BettingSystem.execGiveMoneyCommands(plugin, bet, sender.getName());
-            BettingSystem.execGiveMoneyCommands(plugin, bet, target.getName());
-            Chat.sendMessage(sender, plugin.languageConfig.getString("duel.betting.bet-added-back"));
-            Chat.sendMessage(target, plugin.languageConfig.getString("duel.betting.bet-added-back"));
-        }
+        BettingSystem.giveMoneyBackToPlayers(bet, plugin, sender, target);
         QueueSystem.checkQueue(plugin);
     }
 
@@ -181,12 +175,7 @@ public class Game {
         GameUtils.reverseInventorySavingIfEnabled(restrictions, sender);
         GameUtils.reverseInventorySavingIfEnabled(restrictions, target);
 
-        if (bet != 0) {
-            BettingSystem.execGiveMoneyCommands(plugin, bet, sender.getName());
-            BettingSystem.execGiveMoneyCommands(plugin, bet, target.getName());
-            Chat.sendMessage(sender, plugin.languageConfig.getString("duel.betting.bet-added-back"));
-            Chat.sendMessage(target, plugin.languageConfig.getString("duel.betting.bet-added-back"));
-        }
+        BettingSystem.giveMoneyBackToPlayers(bet, plugin, sender, target);
     }
 
     public void endGame(UUID winnerUUIDFromMethod, boolean did_looser_quit) {
@@ -275,7 +264,7 @@ public class Game {
 
     public void saveAndRunRanOutOfTimeTask() {
         int max_duel_time_minutes = plugin.getConfig().getInt("game.max_duel_time");
-        taskId = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+        int taskId = Bukkit.getScheduler().runTaskLater(plugin, () -> {
             endGameRanOutOfTime();
         }, 20L * 60 * max_duel_time_minutes).getTaskId();
         MemoryStorage.tasksToCancel.put(senderUUID, taskId);

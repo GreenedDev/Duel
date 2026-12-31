@@ -40,6 +40,7 @@ public class Game implements Listener {
                 return null;
             }
         }
+        return null;
     }
 
     //blocks damage to duel-player from non duel-players
