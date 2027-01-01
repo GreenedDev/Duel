@@ -32,9 +32,8 @@ public class ConfigUtils {
         boolean totemAllowed = getRestrictionToggledByDefault(plugin, "totem");
         boolean elytraAllowed = getRestrictionToggledByDefault(plugin, "elytra");
         boolean enderPearlAllowed = getRestrictionToggledByDefault(plugin, "ender-pearl");
-        boolean exp_enabled = getModuleToggledByDefault(plugin, "exp-bottle");
-
-        boolean mace_enabled = getModuleToggledByDefault(plugin, "mace");
+        boolean exp_enabled = getRestrictionToggledByDefault(plugin, "exp-bottle");
+        boolean mace_enabled = getRestrictionToggledByDefault(plugin, "mace");
 
         boolean keep_inventory_enabled = getModuleToggledByDefault(plugin, "keep-inventory");
         boolean inventory_saving_enabled = getModuleToggledByDefault(plugin, "inventory-saving");
