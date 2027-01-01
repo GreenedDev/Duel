@@ -110,10 +110,14 @@ public class Game implements Listener {
         if (!RequestUtils.isInGame(request)) {
             return;
         }
+        if (plugin.getConfig().getBoolean("modules.prevent-item-damage-during-duel")) {
+            event.setCancelled(true);
+            return;
+        }
         if (!request.getGame().getRestrictions().isKeepInventoryEnabled()) {
             return;
         }
-        if (!plugin.getConfig().getBoolean("modules.prevent-item-damage-during-duel")) {
+        if (!plugin.getConfig().getBoolean("modules.keep-inventory.prevent-item-damage-during-duel")) {
             return;
         }
         event.setCancelled(true);
