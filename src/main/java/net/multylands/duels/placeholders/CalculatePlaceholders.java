@@ -3,8 +3,8 @@ package net.multylands.duels.placeholders;
 import net.multylands.duels.Duels;
 import net.multylands.duels.object.DuelRequest;
 import net.multylands.duels.queue.QueueSystem;
-import net.multylands.duels.utils.storage.MemoryStorage;
 import net.multylands.duels.utils.RequestUtils;
+import net.multylands.duels.utils.storage.MemoryStorage;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
@@ -15,6 +15,9 @@ import java.util.UUID;
 
 public class CalculatePlaceholders {
     public static String getOpponent(OfflinePlayer player) {
+        if (player == null) {
+            return "Player is null";
+        }
         if (!player.isOnline()) {
             return "Error #1";
         }
@@ -30,7 +33,11 @@ public class CalculatePlaceholders {
         }
         return opponent.getName();
     }
+
     public static String getBet(OfflinePlayer player) {
+        if (player == null) {
+            return "Player is null";
+        }
         if (!player.isOnline()) {
             return "Error #1";
         }
@@ -39,10 +46,13 @@ public class CalculatePlaceholders {
         if (!RequestUtils.isInGame(request)) {
             return "You aren't in the duel";
         }
-        return request.getGame().getBet()+"";
+        return request.getGame().getBet() + "";
     }
 
     public static String getOpponentPing(OfflinePlayer player) {
+        if (player == null) {
+            return "Player is null";
+        }
         if (!player.isOnline()) {
             return "Error #1";
         }
@@ -60,6 +70,9 @@ public class CalculatePlaceholders {
     }
 
     public static String getNumberOfSpectators(OfflinePlayer player) {
+        if (player == null) {
+            return "Player is null";
+        }
         if (!player.isOnline()) {
             return "Error #1";
         }
@@ -79,11 +92,15 @@ public class CalculatePlaceholders {
         }
         return String.valueOf(request.getGame().getNumberOfSpectators());
     }
+
     public static String getNumberOfQueuePlayers() {
         return String.valueOf(QueueSystem.playersInQueue.size());
     }
 
     public static String getTimeLeft(OfflinePlayer player, Duels plugin) {
+        if (player == null) {
+            return "Player is null";
+        }
         if (!player.isOnline()) {
             return "Error #1";
         }
