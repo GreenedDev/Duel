@@ -74,7 +74,7 @@ tasks {
         minecraftVersion("26.4.1")
         javaLauncher.set(
             project.javaToolchains.launcherFor {
-                languageVersion.set(JavaLanguageVersion.of(21))
+                languageVersion.set(JavaLanguageVersion.of(25))
             }
         )
     }
