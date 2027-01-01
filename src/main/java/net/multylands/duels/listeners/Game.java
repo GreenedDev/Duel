@@ -72,12 +72,12 @@ public class Game implements Listener {
         }
         UUID attackerUUID = attacker.getUniqueId();
         //check if victim is getting damaged in the 10 seconds item pickup period
-        if (request.getGame().getIsAboutToTeleportedToSpawn() && victimUUID == request.getGame().getWinnerUUID()) {
+        if (request.getGame().getIsAboutToTeleportedToSpawn() && victimUUID.equals(request.getGame().getWinnerUUID())) {
             Chat.sendMessage(attacker, plugin.languageConfig.getString("duel.spectating.cannot-damage-in-duel"));
             event.setCancelled(true);
             return;
         }
-        if (request.getOpponent(attackerUUID) == victimUUID) { //pass the event if duel opponents are fighting each other
+        if (victimUUID.equals(request.getOpponent(attackerUUID))) { //pass the event if duel opponents are fighting each other
             return;
         }
         Chat.sendMessage(attacker, plugin.languageConfig.getString("duel.spectating.cannot-damage-in-duel"));
@@ -158,7 +158,7 @@ public class Game implements Listener {
             return;
         }
         if (request.getGame().getIsAboutToTeleportedToSpawn()) {
-            if (playerUUID != request.getGame().getWinnerUUID()) {
+            if (!playerUUID.equals(request.getGame().getWinnerUUID())) {
                 return;
             }
         }
@@ -222,7 +222,7 @@ public class Game implements Listener {
         UUID throwerUUID = event.getItem().getThrower();
 
         //if item isn't thrown by players involved in this duel, duel players cant pick up this item
-        if (pickupPlayer.getUniqueId() != throwerUUID && request.getOpponent(pickupPlayerUUID) != throwerUUID) {
+        if (!pickupPlayer.getUniqueId().equals(throwerUUID) && !request.getOpponent(pickupPlayerUUID).equals(throwerUUID)) {
             Chat.sendMessage(pickupPlayer, plugin.languageConfig.getString("duel.game.deny-pickup-of-other-items"));
             event.setCancelled(true);
             return;

@@ -57,7 +57,7 @@ public class SendCommand implements CommandExecutor, TabCompleter {
         }
         //already sent check
         for (DuelRequest request : RequestUtils.getPlayerRequestsS_R(playerUUID)) {
-            if (request.getTarget() != targetUUID) {
+            if (!request.getTarget().equals(targetUUID)) {
                 continue;
             }
             if (request.getGame().getIsAboutToTeleportedToSpawn()) {
@@ -69,7 +69,7 @@ public class SendCommand implements CommandExecutor, TabCompleter {
         }
         //target already in duel check.
         for (DuelRequest request : MemoryStorage.inGameDuels) {
-            if (!(request.getTarget() == targetUUID || request.getSender() == targetUUID)) {
+            if (!(request.getTarget().equals(targetUUID) || request.getSender().equals(targetUUID))) {
                 continue;
             }
             Chat.sendMessage(player, plugin.languageConfig.getString("duel.commands.duel.target-already-in-duel").replace("%player%", target.getName()));

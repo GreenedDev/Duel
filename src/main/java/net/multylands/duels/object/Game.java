@@ -152,6 +152,9 @@ public class Game {
         GameUtils.reverseInventorySavingIfEnabled(restrictions, sender);
         GameUtils.reverseInventorySavingIfEnabled(restrictions, target);
         BettingSystem.giveMoneyBackToPlayers(bet, plugin, sender, target);
+
+        arena.setAvailable(true);
+
         QueueSystem.checkQueue(plugin);
     }
 
@@ -176,6 +179,8 @@ public class Game {
         GameUtils.reverseInventorySavingIfEnabled(restrictions, target);
 
         BettingSystem.giveMoneyBackToPlayers(bet, plugin, sender, target);
+
+        arena.setAvailable(true);
     }
 
     public void endGame(UUID winnerUUIDFromMethod, boolean did_looser_quit) {
@@ -231,9 +236,9 @@ public class Game {
     }
 
     public UUID getOpponent(UUID someone) {
-        if (someone == senderUUID) {
+        if (someone.equals(senderUUID)) {
             return targetUUID;
-        } else if (someone == targetUUID) {
+        } else if (someone.equals(targetUUID)) {
             return senderUUID;
         } else {
             plugin.getLogger().log(Level.INFO, "Plugin tried to get opponent of the player that's " +

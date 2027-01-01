@@ -11,7 +11,7 @@ import java.util.UUID;
 public class RequestUtils {
     public static DuelRequest getRequestOfTheDuelPlayerIsIn(UUID playerUUID) {
         for (DuelRequest request : MemoryStorage.inGameDuels) {
-            if (request.getSender() == playerUUID || request.getTarget() == playerUUID) {
+            if (request.getSender().equals(playerUUID) || request.getTarget().equals(playerUUID)) {
                 return request;
             }
         }
@@ -30,7 +30,7 @@ public class RequestUtils {
             return null;
         }
         for (DuelRequest request : MemoryStorage.requestsSenderToReceivers.get(senderUUID)) {
-            if (!(request.getSender() == senderUUID && request.getTarget() == receiverUUID)) {
+            if (!(request.getSender().equals(senderUUID) && request.getTarget().equals(receiverUUID))) {
                 continue;
             }
             return request;
@@ -48,7 +48,7 @@ public class RequestUtils {
             Iterator<DuelRequest> iterator = requestsThatWereAlreadyThereSenderToReceiver.iterator();
             while (iterator.hasNext()) {
                 DuelRequest request = iterator.next();
-                if (request.getSender() == senderUUID && request.getTarget() == targetUUID) {
+                if (request.getSender().equals(senderUUID) && request.getTarget().equals(targetUUID)) {
                     iterator.remove();
                     break;
                 }

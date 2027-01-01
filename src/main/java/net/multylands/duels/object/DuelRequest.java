@@ -75,9 +75,9 @@ public class DuelRequest {
     }
 
     public UUID getOpponent(UUID someone) {
-        if (someone == senderUUID) {
+        if (someone.equals(senderUUID)) {
             return targetUUID;
-        } else if (someone == targetUUID) {
+        } else if (someone.equals(targetUUID)) {
             return senderUUID;
         } else {
             plugin.getLogger().log(Level.INFO, "Plugin tried to get opponent of the player that's " +
