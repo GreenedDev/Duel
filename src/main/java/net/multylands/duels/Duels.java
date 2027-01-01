@@ -6,7 +6,6 @@ import net.multylands.duels.object.Arena;
 import net.multylands.duels.object.DuelRequest;
 import net.multylands.duels.placeholders.MiniPlaceholders;
 import net.multylands.duels.utils.BettingSystem;
-import net.multylands.duels.utils.Chat;
 import net.multylands.duels.utils.ServerUtils;
 import net.multylands.duels.utils.UpdateChecker;
 import net.multylands.duels.utils.storage.MemoryStorage;
@@ -23,7 +22,6 @@ import java.io.File;
 import java.io.IOException;
 
 public class Duels extends JavaPlugin {
-    public String newVersion = null;
     public int duelInventorySize;
     public int arenaInventorySize;
     public File ignoresFile;
@@ -37,6 +35,8 @@ public class Duels extends JavaPlugin {
     public static BukkitScheduler scheduler = Bukkit.getScheduler();
     public static GUIManager guiManager;
 
+    public static String newVersion = null;
+
     @Override
     public void onEnable() {
         BettingSystem.setupEconomy(this);
@@ -46,8 +46,8 @@ public class Duels extends JavaPlugin {
                     "i can't use it's API to deal with shield restrictions. Please switch to " +
                     "paper otherwise Shield restriction will be disabled.");
         }
-        checkForUpdates();
         createConfigs();
+        new UpdateChecker(this).checkForUpdates();
         MiniPlaceholders.implementMiniPlaceholders(this);
         ServerUtils.implementBStats(this);
         ServerUtils.implementPlaceholderAPI(this);
@@ -129,15 +129,6 @@ public class Duels extends JavaPlugin {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    public void checkForUpdates() {
-        new UpdateChecker(this, 114685).getVersion(version -> {
-            if (!getDescription().getVersion().equals(version)) {
-                newVersion = version;
-                Chat.sendMessageSender(Bukkit.getConsoleSender(), languageConfig.getString("update-available").replace("%newversion%", version));
-            }
-        });
     }
 
     public void reloadArenaConfig() {

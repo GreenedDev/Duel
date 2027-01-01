@@ -59,6 +59,7 @@ spectator:
       - /spawn
       - /duels stopspectate
 placeholders:
+  wrong-placeholder: "No placeholder with this name"
   time:
     hours: "hours"
     minutes: "minutes"

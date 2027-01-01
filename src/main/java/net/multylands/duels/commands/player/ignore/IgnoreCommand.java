@@ -53,12 +53,11 @@ public class IgnoreCommand implements CommandExecutor {
         if (uuids.contains(targetUUID)) {
             Chat.sendMessage(player, plugin.languageConfig.getString("duel.commands.ignore.ignoring-on-player-disable").replace("%player%", target.getName()));
             uuids.remove(targetUUID);
-            plugin.ignoresConfig.set(playerUUID, null);
         } else {
             Chat.sendMessage(player, plugin.languageConfig.getString("duel.commands.ignore.ignoring-on-player-enable").replace("%player%", target.getName()));
             uuids.add(targetUUID);
-            plugin.ignoresConfig.set(playerUUID, uuids);
         }
+        plugin.ignoresConfig.set(playerUUID, uuids);
         plugin.saveIgnoresConfig();
         return false;
     }
