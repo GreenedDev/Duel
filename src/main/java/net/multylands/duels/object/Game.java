@@ -29,11 +29,11 @@ public class Game {
     boolean isAboutToBeTeleportedToSpawn = false;
     double bet = 0;
     DuelRequest request;
-    Duels plugin;
+    private final Duels plugin;
     List<UUID> spectators = new ArrayList<>();
     boolean isStartingIn5Seconds;
-    Arena arena;
-    Instant runOutOfTime;
+    private Arena arena;
+    private Instant runOutOfTime;
 
     public Game(UUID sender, UUID target, DuelRequest request, DuelRestrictions duelRestrictions, boolean isInGame, boolean isStartingIn5Seconds, double bet, Duels plugin) {
         this.senderUUID = sender;
@@ -167,7 +167,6 @@ public class Game {
         Player target = Bukkit.getPlayer(targetUUID);
         GameUtils.resetShieldsDelay(plugin, restrictions, sender);
         GameUtils.resetShieldsDelay(plugin, restrictions, target);
-
 
         Bukkit.getScheduler().cancelTask(MemoryStorage.tasksToCancel.get(senderUUID));
         MemoryStorage.tasksToCancel.remove(senderUUID);

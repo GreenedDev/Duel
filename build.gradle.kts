@@ -5,8 +5,8 @@
 plugins {
     `java-library`
     `maven-publish`
-    id("io.github.goooler.shadow") version "8.1.7"
-    id("xyz.jpenilla.run-paper") version "2.3.0"
+    id("com.gradleup.shadow") version "9.6.1"
+    id("xyz.jpenilla.run-paper") version "3.2.0"
 }
 
 repositories {
@@ -56,9 +56,6 @@ tasks.withType<Javadoc> {
 
 tasks {
     shadowJar {
-        // See https://github.com/johnrengelman/shadow/issues/448
-        project.configurations.implementation.get().isCanBeResolved = true
-
         configurations = listOf(project.configurations.runtimeClasspath.get())
         relocate("org.bstats", project.group.toString())
     }
@@ -74,7 +71,7 @@ tasks {
         // Configure the Minecraft version for our task.
         // This is the only required configuration besides applying the plugin.
         // Your plugin's jar (or shadowJar if present) will be used automatically.
-        minecraftVersion("1.21.8")
+        minecraftVersion("26.4.1")
         javaLauncher.set(
             project.javaToolchains.launcherFor {
                 languageVersion.set(JavaLanguageVersion.of(21))
